@@ -1,0 +1,26 @@
+
+import argparse
+from train import train
+def main(args): train(args)
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--input_dir",  type=str, default="./mnt/data")
+    ap.add_argument("--output_dir", type=str, default="./results")
+    ap.add_argument("--image_dir",  type=str, default="image")
+    ap.add_argument("--pickle_dir", type=str, default="pickle")
+    ap.add_argument("--model_name", type=str, default="pc_wgan_gp")
+    ap.add_argument("--num_points", type=int, default=648)
+    ap.add_argument("--z_size",     type=int, default=128)
+    ap.add_argument("--z_dis",      type=str, default="norm", choices=["norm","uni"])
+    ap.add_argument("--batch_size", type=int, default=16)
+    ap.add_argument("--n_epochs",   type=int, default=5000)
+    ap.add_argument("--g_lr",       type=float, default=1e-4)
+    ap.add_argument("--d_lr",       type=float, default=1e-4)
+    ap.add_argument("--n_critic",   type=int, default=5)
+    ap.add_argument("--gp_lambda",  type=float, default=10.0)
+    ap.add_argument("--image_save_step", type=int, default=10)
+    ap.add_argument("--pickle_step",     type=int, default=50)
+    ap.add_argument("--lambda_overlap", type=float, default=1.0)
+    ap.add_argument("--overlap_subset", type=int,   default=128)
+    ap.add_argument("--overlap_p",      type=float, default=2.0)
+    args = ap.parse_args(); main(args)
